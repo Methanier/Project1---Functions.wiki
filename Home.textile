@@ -1,0 +1,64 @@
+# Coroutines
+
+Coroutines are a powerful tool in Unity. They allow you to create functions that will perform tasks over a period of time, or functions that can be repeated at specified intervals.
+
+To declare a coroutine you would use the return type *IEnumerator* and the function name. Coroutines also require you to use the *yield return* declaration somewhere within the body of the code. An example of a full declaration of a coroutine is given below.
+<pre><code>IEnumerator MyCourtine()
+{
+    yield return null;
+}
+</code></pre>
+
+Calling a coroutine is done differently than calling a standard function. Instead of calling the coroutine, you are either starting it, or stoping it. This is done with the *StartCoroutine()* and *StopCoroutine()* functions in unity. Each of those functions can take in one of 3 parameter types. They can take in an *IEnumerator* *Coroutine* or *String* variable type. If you call *StartCoroutine()* with one variable type, you MUST call *StopCoroutine()* with the same variable type.
+
+<pre><code>
+public class Example : MonoBehavior {
+    
+    //Declares public variable of type IEnumerator
+    public IEnumerator routineOne;
+
+    //Declares public varibale of type Coroutine
+    public Coroutine routineTwo;
+
+    void Start()
+    {
+        routineOne = ExampleOne();  //Sets routineOne to the ExampleOne IEnumerator function
+        StartCoroutine(routineOne);  //Passes routineOne into StartCoroutine as an IEnumerator variable
+
+        //Passes ExampleTwo into StartCoroutine as an IEnumerator variable, then sets it to routineTwo, this is possible 
+        //because StartCoroutine returns the type Coroutine
+        routineTwo = StartCoroutine(ExampleTwo()); 
+    }
+
+    IEnumerator ExampleOne()
+    {
+        Debug.Log("This is the first line of example one");
+        yield return null;
+
+        Debug.Log("This is the second line of example two");
+        yield return null;
+    }
+
+    IEnumerator ExampleTwo()
+    {
+        while(true)
+        {
+            Debug.Log("This will continuously run");
+            yield return null;
+        }
+    }
+
+}</code></pre>
+
+As you can see in the code example above, the two example coroutines were both started using different variable types. If you wanted to stop *ExampleOne()* then you would have to pass the *routineOne* variable into *StopCoroutine()*. Now another look at *ExampleTwo()*. Right now that coroutine is acting very much like Unity's *Update()*. Instead of using the *yield return null* call we can instead use something like the following example.
+
+<pre><code>IEnumerator ExampleTwo()
+{
+    while(true)
+    {
+        Debug.log("This will keep running");
+        yield return new WaitForSeconds(2);
+    }
+}</code></pre>
+
+The *yield return new WaitForSeconds()* call can take in a vale for seconds, and will wait the indicated time before returning back to that coroutine. This allows you to have you code run at specified intervals. If you want a text display to update, but don't need it to check every frame you can add the *WaitForSecons()* into your coroutine and set it do your desired delay. These are just a few of the things you can do with coroutines in Unity. With enough practice they can essentially replace your need for the update function in Unity.
