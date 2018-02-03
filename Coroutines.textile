@@ -1,5 +1,3 @@
-# Coroutines
-
 Coroutines are a powerful tool in Unity. They allow you to create functions that will perform tasks over a period of time, or functions that can be repeated at specified intervals.
 
 To declare a coroutine you would use the return type *IEnumerator* and the function name. Coroutines also require you to use the *yield return* declaration somewhere within the body of the code. An example of a full declaration of a coroutine is given below.
