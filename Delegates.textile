@@ -1,0 +1,100 @@
+Delegates are variables that can hold function calls. They are powerful as you can concatenate functions, as long as they have the same return type, and the same input parameters. To use delegates, first you must declare the delegate. Think of this as a function prototype for the delegate variable you'll eventually create. An example of a couple declarations are as follows.
+
+<pre><code>public delegate void VoidNoParamDelegate();
+private delegate int IntNoParamDelegate();
+delegate string StringOneParamDelegate(string str);</code></pre>
+
+The first part of the declaration works just like any function or variable, it's the access modifier. As you see on the first line it's public, the second explicitly private. The third is implicitly private as functions not declared public in Unity are by default private. The second part is the *delegate* keyword this is what tells Unity your function is a delegate. The next part is the return type. The first uses *void* the second *int* and the third *string*. Next is the Delegate Name, this name is like that of a class or struct, it's used when declaring variables for the delegate which we will get to shortly. In the function () is the function parameters. The first two take no parameters, and the final one takes a single parameter of type *string*.
+
+The two important pieces to look at when working with delegates is the return type, and number of parameters in the list. Below is a few examples of what to do, and what not to do.
+
+<pre><code>
+1: public class Test : MonoBehaviour{
+2: 
+3:     //Creates delegates
+4:     public delegate void VoidNoParamDelegate();
+5:     public delegate int IntNoParamDelegate();
+6:     public delegate string StringOneParamDelegate(string str);
+7:
+8:     //Declares delegate variables
+9:     public VoidNoParamDelegate voidNoParamDelegate;
+10:    public IntNoParamDelegate intNoParamDelegate;
+11:    public StringOneParamDelegate stringOneParamDelegate;
+12:
+13:    void Start()
+14:    {
+15:        StartCoroutine("DelegateOne");
+16:        StartCoroutine("DelegateTwo");
+17:        StartCoroutine("DelegateThree");
+18:    }
+19:
+20:    public void FunctionOne()
+21:    {
+22:        //Do Action One
+23:    }
+24:
+25:    public void FunctionTwo()
+26:    {
+27:        //Do Action Two
+28:    }
+29:
+30:    public int FunctionThree()
+31:    {
+32:        return 1;
+33:    }
+34:
+35:    public int FunctionFour()
+36:    {
+37:        return 2;
+38:    }
+39:
+40:    public string FunctionFive(string str)
+41:    {
+42:        return str;
+43:    }
+44:
+45:    public string FunctionSix(string str)
+46:    {
+47:        return str;
+48:    }
+49:
+49:    IEnumerator DelegateOne()
+50:    {
+51:        voidNoParamDelegate = FunctionOne; //Sets voidNoParamDelegate variable to FunctionOne function, you do NOT put 52:                                           //the () when setting delegate variables 
+53:
+54:        voidNoParamDelegate(); //This calls the function(s) stored in voidNoParamDelegate delegate variable;
+55:        yield return null;
+56:
+57:        voidNoParamDelegate += FunctionTwo; //Will add FunctionTwo to delegate voidNoParamDelegate. This will create a 
+58:                                            //list of functions to run when voidNoParamDelegate variable is called.
+59:
+60:        voidNoParamDelegate(); //This calls the function(s) stored in voidNoParamDelegate delegate variable;
+61:        yield return null;
+62:    }
+63:
+64:    IEnumerator DelegateTwo()
+65:    {
+66:        intNoParamDelegate = FunctionThree; //Sets intNoParamDelegate to FunctionThree
+67:        intNoParamDelegate(); //Calls function(s) stored in testTwo
+68:        yield return null;
+69:
+70:        intNoParamDelegate += FunctionOne; //This WILL NOT WORK as FunctionOne has a return type void, and 
+71:                                           //intNoParamDelegate requires return type int. this will create a compile 72:                                           //error and won't let your code fun. If you see this check function return 73:                                           //types, and parameter lists. 
+74:        yield return null;
+75:    }
+76:
+77:    IEnumerator DelegateThree()
+78:    {
+79:        stringOneParamDelegate = FunctionFive; //Sets stringOneParamDelegate to FunctionFive
+80:        stringOneParamDelegate("Hello World!") //Calls the function(s) stored in stringOneParamDelegate passing in the 
+81:                                               //literal string value "Hello World!"
+82:        yield return null;
+83:        
+84:        stringOneParamDelegate += FunctionSix;  //Adds FunctionSix to stringOneParamDelegate
+85:        stringOneParamDelegate("How are you?"); //Calls the function(s) stored in stringOneParamDelegate passing in the 
+86:                                                //literal string value "How are you?"
+87:        yield return null;
+88:    }
+</code></pre>
+
+Something to note. When using delegates that have a parameter list, like on line *79-80* of the above code. Line *79* sets the delegate, line *80* calls the delegate, this is where you actually pass in the parameters for the function stored in the delegate. The interesting part is, the code at lines *84-85* does the same thing. It adds another function with a string parameter to the delegate. The way this works is the delegate stores the function, and the parameters passed, each time you add to the delegate. So on line *85* when *stringOneParamDelegate("How are you?")* is run the output of the two stored functions would first return *"Hello World!"* then *"How are you!"*. 

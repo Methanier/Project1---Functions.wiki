@@ -1,1 +1,0 @@
-Delegates are variables that can hold function calls. They are powerful as you can concatenate functions, as long as they have the same return type, and the same input parameters. To use delegates, first you must declare the delegate. Think of this as a function prototype for the delegate variable you'll eventually create. An example of a couple declarations are as follows. 
