@@ -1,0 +1,29 @@
+Lambda Expressions are a quick way to create a function without having to first declare it elsewhere within a class. If you need a quick way to perform some quick calculations without having to create a new function for it, or any task that you would normally place in a function, but you won't need to call the function anywhere else. An example of creating Lambda expressions is below.
+
+<pre><code>
+
+public delegate int MyDelegate(int x); //Creates Delegate
+public MyDelegate del; //Declares Delegate
+
+del = x => x + 5; //Sets Delegate to lambda expression with a parameter of x and body of x + 5
+Debug.Log(del(5)); //Displays the results of the delegate which would read out 10
+
+</code></pre>
+
+In the code above a few important things to note. Lambda expressions work with delegates because they are function variables. Otherwise you can't use lambda expressions. The first part after *del = * is your parameter list for you lambda expression. If you need more than one parameter you can separate them in () and using commas like in a standard function. Then next important part is the *=>* this doesn't mean equal to or less than. It's more of a pointer saying to move from the parameter list to the body of the function if you need a more complicated function that might be a few lines you could do the following.
+
+<pre><code>
+
+public delegate string MyDelegate(int x, string s); //Creates Delegate
+public MyDelegate del; //Declares Delegate
+
+// Creates a Lambda expression taking two arguments and passes them into the body of the lambda expression, returns a string
+del = (x, s) => { int newNum = x * x;
+                  string newString = s + x.ToString() + " squared = " + newNum.ToString();
+                  return newString;
+                }
+Debug.Log(del(2, "Your Number ");
+
+</code></pre>
+
+Notice above that this Lambda expression took two arguments. The delegate used can take two arguments, and returns a string. The Lambda expression satisfies what the delegate can use. This shows that you can have multiple lines of code in your lambda body as long as you use the * { } * to block the code as you would in a standard function body.
